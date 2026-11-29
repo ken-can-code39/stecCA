@@ -19,6 +19,17 @@ jobs:
         uses: ludeeus/action-shellcheck@2.0.0
         with:
           scandir: './'
+      - name: Prepare pinned Lemur source
+        run: |
+          archive="/tmp/lemur-v1.9.3.tar.gz"
+          curl --fail --location --silent --show-error \
+            https://github.com/Netflix/lemur/archive/refs/tags/v1.9.3.tar.gz \
+            --output "$archive"
+          echo "1968ead7fcf2cc6239f14a39b96df9477161ffd8b6112fd986ad5ef07494cff2  $archive" \
+            | sha256sum --check --strict
+          rm -rf lemur-build-docker/lemur
+          tar -xzf "$archive" -C lemur-build-docker
+          mv lemur-build-docker/lemur-1.9.3 lemur-build-docker/lemur
       - name: Validate Compose
         run: docker compose config --quiet
       - name: Build images
