@@ -9,6 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Prepare CI environment files
+        run: |
+          cp database.env.example database.env
+          cp lemur.env.example lemur.env
+          cp lemur_db.env.example lemur_db.env
+          chmod 600 database.env lemur.env lemur_db.env
       - name: ShellCheck
         uses: ludeeus/action-shellcheck@2.0.0
         with:
