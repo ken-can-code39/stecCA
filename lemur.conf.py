@@ -9,7 +9,7 @@ _basedir = os.path.abspath(os.path.dirname(__file__))
 
 # See the Lemur docs (https://lemur.readthedocs.org) for more information on configuration
 
-LOG_LEVEL = str(os.environ.get('LOG_LEVEL', 'DEBUG'))
+LOG_LEVEL = str(os.environ.get('LOG_LEVEL', 'INFO'))
 LOG_FILE = str(os.environ.get('LOG_FILE', '/home/lemur/.lemur/lemur.log'))
 LOG_JSON = True
 
@@ -159,7 +159,7 @@ SQLALCHEMY_ENABLE_FLASK_REPLICATED = False
 SQLALCHEMY_DATABASE_URI = os.environ.get('SQLALCHEMY_DATABASE_URI', 'postgresql://lemur:lemur@localhost:5432/lemur')
 
 SQLALCHEMY_TRACK_MODIFICATIONS = False
-SQLALCHEMY_ECHO = True
+SQLALCHEMY_ECHO = False
 SQLALCHEMY_POOL_RECYCLE = 499
 SQLALCHEMY_POOL_TIMEOUT = 20
 

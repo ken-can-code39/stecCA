@@ -1,4 +1,4 @@
-FROM nginx:1.18.0-alpine
+FROM nginx:1.27.1-alpine3.20
 
 # generate cert on build stage instead of entrypoint
 RUN apk add --upgrade --no-cache openssl && mkdir -p /etc/nginx/ssl/ && \

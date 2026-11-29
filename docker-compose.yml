@@ -1,8 +1,7 @@
 # docker-compose.yml
-version: "3"
 services:
   postgres:
-    image: "postgres:alpine" # use latest official postgres version
+    image: "postgres:16.4-alpine"
     #name: "postgres-ca"
     networks:
       - canet
@@ -16,8 +15,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: "redis:alpine" # default version of Ubuntu 20.02, apt-cache show redis-server
-    restart: on-failure
+    image: "redis:7.4.1-alpine"
     networks:
       - canet
     ports:
@@ -33,7 +31,6 @@ services:
     volumes:
       - ca_data:/opt/lemur/lemur/static/dist:ro
       #- /etc/nginx/:/etc/nginx/
-    restart: on-failure
     depends_on:
       - lemur
     ports:
@@ -42,11 +39,10 @@ services:
     restart: unless-stopped
 
   lemur:
-    image: netlix-lemur:latest
+    image: stecca-lemur:1.9.3
     build:
       context: ./lemur-build-docker
     #name: lemur
-    restart: on-failure
     networks:
       canet:
         ipv4_address: 192.168.48.4

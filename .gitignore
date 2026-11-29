@@ -1,1 +1,6 @@
+# Local secrets and generated deployment state
+*.env
+!*.env.example
+lemur_keys/
 db_config.json
+lemur-build-docker/lemur/
