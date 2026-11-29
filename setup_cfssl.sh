@@ -22,7 +22,8 @@ then
         *) echo "Expected Go ${GO_VERSION}; found $(go version)"; exit 1 ;;
     esac
 
-    #setup password from password config file
+    # Setup password from password config file.
+    # shellcheck source=creds.env
     source ./creds.env
 
     json="postgres://${user}:${dbpass}@localhost/cfssl?sslmode=disable"
@@ -105,7 +106,7 @@ EOF
     cat /etc/cfssl/certs/root_ca.pem
     echo "INTERMEDIATE"
     cat /etc/cfssl/certs/intermediate_ca.pem
-    read -p "Press Enter to continue" </dev/tty
+    read -r -p "Press Enter to continue" </dev/tty
 
     ufw allow 8889 #or change here to make your firewall allow oscp requests
     ufw allow from 192.168.48.4 to any port 8888 #or change here to make your firewall allow request to your ca only from lemur container
